@@ -1,0 +1,3 @@
+[workspace]
+resolver = "3"
+members = ["01-chibi/*", "02-mokuken/*", "03-kenshi/*", "04-meijin/*", "05-ryujin/*"]
