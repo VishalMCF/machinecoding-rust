@@ -5,6 +5,12 @@ Expand positional arguments inside reusable prompts.
 
 Implement the API in [src/lib.rs](src/lib.rs) with stable Rust 1.85+ and the standard library. Keep state local to each instance or call. Run `cargo test --offline` here. The starter compiles and the unfinished operations panic.
 
+## What to know in Rust
+
+- **UTF-8 and indexing.** Know the difference between bytes and characters, and when a byte offset can slice a `str` safely.
+- **Fallible conversion.** Practice parsing ASCII digits with `str::parse` and reading a slice with `get`. Both let you handle invalid or missing indices explicitly.
+- **String construction.** Use `String::push_str` to append borrowed text and `join` to combine arguments.
+
 ## Contract
 
 - Scan left to right. $$ emits one dollar, $* joins all arguments with one space, and $ followed by ASCII digits consumes the longest digit run as a one-based index.

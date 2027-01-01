@@ -5,6 +5,12 @@ Fit a conversation into a model window while keeping complete recent turns.
 
 Implement the API in [src/lib.rs](src/lib.rs) with stable Rust 1.85+ and the standard library. Keep state local to each instance or call. Run `cargo test --offline` here. The starter compiles and the unfinished operations panic.
 
+## What to know in Rust
+
+- **Nested slices and lifetimes.** Read `&[Turn<'_>]` and understand how a turn borrows its message costs.
+- **Integer widening.** Convert counts before arithmetic and review how `u128` can represent sums larger than `u64::MAX`.
+- **Iterator and loop state.** Practice folding or updating a running total without collecting intermediate values.
+
 ## Contract
 
 - Each turn is a nonempty list of token counts for its messages, oldest turn first. The newest turn must survive. An empty history is legal. Include pinned system cost and reserved response cost in every plan.

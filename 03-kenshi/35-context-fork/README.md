@@ -3,6 +3,12 @@ Kenshi · Agent harness · 55–85 minutes
 
 Branch a transcript at a historical entry and let each branch grow independently.
 
+## What to know in Rust
+
+- **Shared immutable records.** Compare reference-counted values with arena-style storage addressed by index.
+- **Lifetime relationships.** Practice returning views borrowed from the history and using owned inputs when appending.
+- **Deep data structures.** Understand how recursively linked ownership can make even dropping a deep history recursive.
+
 ## Contract
 
 - Start with conversation 0 and no entries. append adds owned text to an existing conversation and returns true, or false for an unknown one. fork creates a fresh conversation from the first count entries of an existing one.

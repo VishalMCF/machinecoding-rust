@@ -3,6 +3,12 @@ Ryūjin · Agent harness · 120–180 minutes
 
 Execute a graph of dependent tool calls with bounded parallelism and deterministic failure propagation.
 
+## What to know in Rust
+
+- **Adjacency lists.** Practice representing edges with nested vectors and validating indices before accessing them.
+- **Ordered readiness.** Compare `BinaryHeap<Reverse<usize>>` with ordered sets for choosing the smallest ready ID.
+- **Iterative graph traversal.** Use a queue or stack and per-node marks, then reason about the number of times edges are visited.
+
 ## Contract
 
 - Each vector position is a job ID and contains its prerequisite IDs. Repeated edges count once. Width is positive. Before any work, reject any out-of-range reference with Invalid, then any cycle with Cycle, even in an unreachable component.

@@ -5,6 +5,12 @@ Show as many complete output lines as a byte budget permits.
 
 Implement the API in [src/lib.rs](src/lib.rs) with stable Rust 1.85+ and the standard library. Keep state local to each instance or call. Run `cargo test --offline` here. The starter compiles and the unfinished operations panic.
 
+## What to know in Rust
+
+- **Slices and iterators.** Practice walking a slice forward or backward and keeping track of how many elements you select.
+- **Byte counts.** `str::len` measures UTF-8 bytes. Include delimiter bytes when reasoning about a limit.
+- **Borrowed input and owned output.** Understand `&[&str]` and how `join` produces a new `String`.
+
 ## Contract
 
 - Input lines contain no LF. Choose the longest contiguous prefix (Head) or suffix (Tail) satisfying both limits. Preserve input order. Never skip a blocking line.

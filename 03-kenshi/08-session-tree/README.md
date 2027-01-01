@@ -5,6 +5,12 @@ Switch between conversation branches without copying prior messages.
 
 Implement the API in [src/lib.rs](src/lib.rs) with stable Rust 1.85+ and the standard library. Keep state local to each instance or call. Run `cargo test --offline` here. The starter compiles and the unfinished operations panic.
 
+## What to know in Rust
+
+- **Indexed ownership.** Practice storing records under stable IDs and representing an absent parent with `Option`.
+- **Borrowed return values.** Understand how a returned `Vec<&str>` borrows its strings from `&self`.
+- **Iterative traversal.** Walk parent links with a loop and reverse collected results when needed for chronological order.
+
 ## Contract
 
 - Start at an implicit root with no ID. append creates a child of the current cursor and selects it. Reject any globally reused ID with false and leave the cursor unchanged. All u64 IDs are legal.

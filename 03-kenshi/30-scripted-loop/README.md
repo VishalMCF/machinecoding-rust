@@ -3,6 +3,12 @@ Kenshi · Agent harness · 55–85 minutes
 
 Run an agent against a deterministic sequence of model replies and local tool functions.
 
+## What to know in Rust
+
+- **Exhaustive reply handling.** Match enum variants by reference so you can read the script without consuming it.
+- **Function-pointer tables.** Find a named entry and call its `fn(&str) -> String` handler.
+- **Owned transcript data.** Know which values can move into log entries and which borrowed inputs need an owned copy.
+
 ## Contract
 
 - Begin the transcript with the user text. Consume one reply per turn up to the given limit. Answer appends its text and stops successfully. Call appends the tool name and argument as one Call entry, then appends its Result before the next turn.

@@ -3,6 +3,12 @@ Meijin · Agent harness · 85–120 minutes
 
 Prevent stale workers from publishing results after a reassignment.
 
+## What to know in Rust
+
+- **Deadline ordering and replacement.** Study ordered tuple keys and how an ordered set supports removal of an existing deadline.
+- **Mutable indexes.** Use short borrow scopes to update job state and its corresponding lease or queue entry together.
+- **Stale data and space use.** Compare removing old keys on renewal with retaining stale records for later checks.
+
 ## Contract
 
 - submit creates a job once and adds it to a FIFO queue. claim takes the oldest waiting job and returns its ID and a globally increasing lease token starting at 1. Tokens never wrap. The lease expires at current time plus the positive duration. Time starts at zero and sums fit u64.

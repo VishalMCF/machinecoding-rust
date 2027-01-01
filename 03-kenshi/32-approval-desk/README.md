@@ -3,6 +3,12 @@ Kenshi · Agent harness · 55–85 minutes
 
 Suspend sensitive calls until the user responds or the deadline passes.
 
+## What to know in Rust
+
+- **Ordered deadline indexes.** Compare `BTreeSet` and `BinaryHeap` for selecting deadlines and handling removals.
+- **Composite ordering.** Know how tuples order by deadline and then ID, and how `Reverse` changes heap priority.
+- **State and time.** Use enums or explicit collections for active and retired requests, with integer timestamps in tests.
+
 ## Contract
 
 - park records a unique pending request ID and absolute deadline. Time starts at zero. Reject a reused ID or a deadline at or before current time. Failed attempts consume no IDs.

@@ -3,6 +3,12 @@ Chibi · Agent harness · 20–35 minutes
 
 Choose the messages visible to the next model call after a reset.
 
+## What to know in Rust
+
+- **Index-aware iteration.** Practice `enumerate`, `rposition`, and iterating over a subslice without losing its original offset.
+- **Pattern matching.** Use `matches!` or an exhaustive match to decide which entry kinds are visible.
+- **Optional boundaries.** Use `Option<usize>` to represent whether a reset exists.
+
 ## Contract
 
 - Entries are chronological. Reset removes all earlier context, including prior system messages. Note is internal and never visible.

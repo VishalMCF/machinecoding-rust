@@ -5,6 +5,12 @@ Build a thread-safe event stream with backpressure, a final result and cancellat
 
 Implement the API in [src/lib.rs](src/lib.rs) with stable Rust 1.85+ and the standard library. Keep state local to each instance or call. Run `cargo test --offline` here. The starter compiles and the unfinished operations panic.
 
+## What to know in Rust
+
+- **Shared ownership and synchronization.** Understand `Arc`, `Mutex`, and why a `Condvar` wait must recheck its predicate.
+- **Thread safety and cleanup.** Understand `Send`, `Sync`, `Clone`, and `Drop`, especially when dropping the final handle must wake a waiter.
+- **Threaded tests.** Practice with `thread::spawn`, `Barrier`, and bounded waits in the test harness.
+
 ## Contract
 
 - channel takes a positive capacity. Producer handles are cloneable and Send + Sync. A single Consumer is Send. Use safe std synchronization primitives without external crates or prebuilt channels.

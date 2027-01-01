@@ -5,6 +5,12 @@ Deliver steering messages before queued follow-ups at safe turn boundaries.
 
 Implement the API in [src/lib.rs](src/lib.rs) with stable Rust 1.85+ and the standard library. Keep state local to each instance or call. Run `cargo test --offline` here. The starter compiles and the unfinished operations panic.
 
+## What to know in Rust
+
+- **FIFO collections.** Practice `VecDeque::push_back`, `pop_front`, and `drain`.
+- **Ownership transfer.** Move a `String` into a queue and back out without cloning it.
+- **Mutable borrowing.** Use a lane enum to select one field for mutation through `&mut self`.
+
 ## Contract
 
 - Two independent FIFO queues start empty. push adds an owned message, including empty strings.

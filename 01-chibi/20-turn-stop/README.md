@@ -3,6 +3,12 @@ Chibi · Agent harness · 20–35 minutes
 
 Choose the next action after a provider returns a response.
 
+## What to know in Rust
+
+- **Enum variants with payloads.** Distinguish a decision such as `Dispatch(usize)` from a variant with no data.
+- **Boolean control flow.** Practice ordered guards and early returns when several conditions may be true.
+- **Equality in tests.** Know what `Debug` and `PartialEq` provide for `assert_eq!`.
+
 ## Contract
 
 - Use this priority order. A cancelled run must Stop. A provider failure must Fail. A truncated response must Discard even if it contains apparent calls.

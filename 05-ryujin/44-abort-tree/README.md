@@ -3,6 +3,12 @@ Ryūjin · Agent harness · 120–180 minutes
 
 Coordinate cancellation across a changing tree of foreground and detached agent tasks.
 
+## What to know in Rust
+
+- **Arena-style trees.** Use IDs or indices to model parent-child links without nested recursive ownership.
+- **Explicit traversal stacks.** Practice writing depth-first postorder iteratively while preserving sibling order.
+- **Scoped borrows.** Learn how to update a task and account for that update in its parent without holding overlapping mutable borrows.
+
 ## Contract
 
 - spawn adds a globally fresh task ID under a running parent or as a root. Reject missing, cancelling or completed parents. A detached edge means the child and its descendants survive cancellation of that parent. The child can still be cancelled directly.

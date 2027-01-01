@@ -3,6 +3,13 @@ Ryūjin · Agent harness · 120–180 minutes
 
 Build a restartable single-conversation runtime that coordinates user input, model turns, parallel tools and cancellation.
 
+## What to know in Rust
+
+- **State machines with owned data.** Model queued requests, outstanding model turns, and tool batches with enums and exhaustive matches.
+- **Snapshot ownership.** Know how to create an independently owned checkpoint and move it back into a runtime on restore.
+- **Composite callback identity.** Represent request, turn, and tool index together and use optional result slots for pending versus completed calls.
+- **Replay testing.** Compare logs from two runtimes using `PartialEq` and distinguish committed records from emitted actions.
+
 ## Contract
 
 - new takes a positive maximum number of model turns per request. submit accepts a globally fresh request ID and user text. Reject duplicate submissions silently. Run one request at a time in FIFO order. When a request starts, append User(id,text) to the committed log and emit Model(id,1). Queueing a request produces no log entry until it starts.

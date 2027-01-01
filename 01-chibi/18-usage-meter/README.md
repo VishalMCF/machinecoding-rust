@@ -3,6 +3,12 @@ Chibi · Agent harness · 20–35 minutes
 
 Compute the bill for a model response using integer prices.
 
+## What to know in Rust
+
+- **Integer types and casts.** Widen each operand before multiplying and know that an `as` cast after multiplication cannot prevent overflow.
+- **Validation and `Option`.** Return `None` for an invalid count before computing a bill.
+- **Boundary tests.** Use typed numeric literals and constants such as `u32::MAX`.
+
 ## Contract
 
 - The input count includes cache hits. Rates are integer microcredits per token in the order uncached input, cached input, output.

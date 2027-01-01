@@ -3,6 +3,12 @@ Mokuken · Agent harness · 35–55 minutes
 
 Load older transcript entries while new messages arrive.
 
+## What to know in Rust
+
+- **Sorted-slice searches.** Practice `partition_point` or `binary_search` when a cursor may fall between stored values.
+- **Safe range arithmetic.** Use clamping or saturating subtraction around a page larger than the eligible range.
+- **Borrowed versus owned pages.** Understand when to slice existing IDs and when to copy them into the return value.
+
 ## Contract
 
 - Input IDs are strictly increasing and can have gaps. before is an exclusive upper bound, with None meaning the newest end. The page limit is positive.

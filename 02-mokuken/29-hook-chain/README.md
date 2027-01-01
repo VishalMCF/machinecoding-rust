@@ -3,6 +3,12 @@ Mokuken · Agent harness · 35–55 minutes
 
 Run extension hooks in order before committing a user message.
 
+## What to know in Rust
+
+- **Function pointers.** Read `fn(&str) -> Change` and know when a noncapturing closure coerces to that type.
+- **Borrowing between calls.** Pass text by reference and account for ownership when a hook returns replacement text.
+- **Indexed errors.** Use `enumerate`, `Result`, and early return to attach the failing hook's position.
+
 ## Contract
 
 - Each hook receives the current text and returns Keep, Replace with new text, or Reject with a reason. Replacements become visible to subsequent hooks immediately.

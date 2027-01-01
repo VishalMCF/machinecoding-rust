@@ -3,6 +3,12 @@ Mokuken · Agent harness · 35–55 minutes
 
 Batch streamed text into updates before committing it to a conversation.
 
+## What to know in Rust
+
+- **UTF-8 boundaries.** Practice finding a safe split point using `is_char_boundary` or `char_indices`.
+- **String buffer APIs.** Know what `split_off`, `drain`, and `mem::take` move or copy.
+- **Amortized costs.** Compare appending and consuming chunks with repeatedly shifting a long unread suffix.
+
 ## Contract
 
 - new takes a positive byte target. Append each valid UTF-8 delta, then emit as many complete chunks as possible. While at least the target number of bytes remain, take the longest nonempty prefix that fits the target. If no scalar fits emit exactly the first scalar.

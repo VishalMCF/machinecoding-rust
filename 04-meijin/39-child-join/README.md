@@ -3,6 +3,12 @@ Meijin · Agent harness · 85–120 minutes
 
 Resume a parent when enough child tasks return successfully.
 
+## What to know in Rust
+
+- **State per child.** Use enums to distinguish a pending child, a failed child, and a successful one with text.
+- **ID-to-position mappings.** Separate lookup order from launch order, and understand how vector access and hash lookup differ.
+- **Ownership at settlement.** Use `Option::take` or `mem::take` to transfer completed data out once.
+
 ## Contract
 
 - new receives distinct child IDs in launch order and a required success count between one and the number of children. finish records one success string or failure (None) for a pending child. Ignore unknown IDs and later duplicates.

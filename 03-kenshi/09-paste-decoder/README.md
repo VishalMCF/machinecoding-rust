@@ -5,6 +5,12 @@ Recognize terminal paste frames even when their delimiters cross input chunks.
 
 Implement the API in [src/lib.rs](src/lib.rs) with stable Rust 1.85+ and the standard library. Keep state local to each instance or call. Run `cargo test --offline` here. The starter compiles and the unfinished operations panic.
 
+## What to know in Rust
+
+- **Characters and bytes.** Understand Rust's Unicode scalar values and ASCII control-character literals.
+- **State across calls.** Use an enum and a struct to separate decoding mode from text still held between chunks.
+- **Moving buffered data.** Practice handing off an owned buffer and resetting it with `std::mem::take`.
+
 ## Contract
 
 - Start in plain mode. The six ASCII characters ESC [ 2 0 0 ~ start a paste. ESC is one U+001B character and spaces here separate characters. ESC [ 2 0 1 ~ ends it.

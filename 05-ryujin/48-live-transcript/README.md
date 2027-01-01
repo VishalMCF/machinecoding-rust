@@ -3,6 +3,12 @@ Ryūjin · Agent harness · 120–180 minutes
 
 Keep a local transcript consistent while historical pages and live revisions arrive independently.
 
+## What to know in Rust
+
+- **Ordered and sparse collections.** Compare `BTreeMap` iteration order with the lookup behavior of maps and sets used for revision or entry IDs.
+- **Entry updates and deletions.** Know how to preserve a first insertion and how to represent a tombstone separately from absent data.
+- **Borrowed projections.** Build a result containing `&str` references whose validity is tied to the replica.
+
 ## Contract
 
 - new accepts a snapshot revision and a strictly increasing list of (entry ID, text) pairs for its newest page. Each revision after that snapshot contains exactly one operation. live may receive them in arbitrary order. Buffer gaps and apply the longest consecutive sequence. Ignore already applied revisions. For duplicate buffered revisions keep the first. Revision numbers are positive and below u64::MAX.

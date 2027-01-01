@@ -3,6 +3,12 @@ Meijin · Agent harness · 85–120 minutes
 
 Install a summary only if the transcript prefix it represents is still valid.
 
+## What to know in Rust
+
+- **Snapshot ownership.** Understand how cloning a slice into owned strings frees the caller to mutate the original state afterward.
+- **Splicing and borrowed views.** Practice `Vec::splice` or splitting a vector and consider the cost of moving its suffix.
+- **IDs and invalidation.** Represent ticket metadata independently of the text it describes and practice clearing that metadata in bulk.
+
 ## Contract
 
 - A conversation holds a list of strings. append extends it. begin(count) captures the first count items for a background summarizer and returns a unique increasing ticket starting at 1 with a copy of that prefix. Reject zero or out-of-range lengths without consuming a ticket.

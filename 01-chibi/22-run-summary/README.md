@@ -3,6 +3,12 @@ Chibi · Agent harness · 20–35 minutes
 
 Summarize the work completed during the most recent agent run.
 
+## What to know in Rust
+
+- **Searching and scanning slices.** Use reverse search for a boundary and forward iteration over an interval.
+- **Pattern matching with data.** Match nested values such as `Tool(true)` and `Tool(false)` while counting events.
+- **Tuple results.** Use `Option` for missing run data and destructure a multi-field result in a test.
+
 ## Contract
 
 - Select the last Begin and scan until the first End after it or the end of input. Ignore events outside this interval. Return None if there is no Begin.

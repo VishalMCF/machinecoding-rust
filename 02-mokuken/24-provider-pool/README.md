@@ -3,6 +3,12 @@ Mokuken · Agent harness · 35–55 minutes
 
 Reuse provider connections until the conversation switches models.
 
+## What to know in Rust
+
+- **Maps with owned records.** Practice storing multiple strings and an ID in one value, with borrowed comparisons on lookup.
+- **Entry and removal APIs.** Know when `entry`, `get_mut`, and `remove` give you the access you need.
+- **Independent counters.** Keep allocation state distinct from live bindings and verify what changes when a binding disappears.
+
 ## Contract
 
 - Each conversation owns at most one binding to a provider and model pair. bind returns the current session ID for an identical pair or replaces the binding with a new ID.

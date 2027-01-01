@@ -3,6 +3,12 @@ Kenshi · Agent harness · 55–85 minutes
 
 Replace a live extension registry without changing tools already captured by a turn.
 
+## What to know in Rust
+
+- **Shared immutable ownership.** Understand how `Rc` and `Arc` let snapshots outlive a registry and how their clone costs differ from cloning a map.
+- **Validation before mutation.** Use a temporary value and `Result` to describe a failed replacement without modifying live state.
+- **Borrowed lookup.** Understand that the lifetime of a lookup result comes from the snapshot handle.
+
 ## Contract
 
 - A registry starts at version zero with an empty map. reload takes a complete ordered list of name and handler label pairs. Reject the first blank name, blank handler or duplicate name with its zero-based index. Blank means whitespace only. Otherwise compare and store exact strings.

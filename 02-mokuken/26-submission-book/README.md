@@ -3,6 +3,12 @@ Mokuken · Agent harness · 35–55 minutes
 
 Prevent a retried client request from starting another agent run.
 
+## What to know in Rust
+
+- **Composite keys.** Know how tuples can serve as `HashMap` keys and how borrowed input becomes owned state.
+- **Entry and borrowing.** Practice deciding whether a map holds a key before changing its record or allocating an ID.
+- **Payload equality.** Use exact string equality and data-bearing enums to express replay and conflict outcomes.
+
 ## Contract
 
 - A submission is keyed by conversation ID and client token. Its text is compared byte for byte. Assign global sequential run IDs starting at 1 for fresh keys.

@@ -5,6 +5,12 @@ Drive one provider request through retries using a virtual clock.
 
 Implement the API in [src/lib.rs](src/lib.rs) with stable Rust 1.85+ and the standard library. Keep state local to each instance or call. Run `cargo test --offline` here. The starter compiles and the unfinished operations panic.
 
+## What to know in Rust
+
+- **Enum state machines.** Use exhaustive `match` arms to handle events differently while waiting, running, or terminal.
+- **Safe arithmetic.** Compare checked and saturating operations for counters, exponential delays, and deadlines.
+- **Deterministic tests.** Pass timestamps as values and assert the action at a boundary without using real timers.
+
 ## Contract
 
 - new starts attempt 1 in flight. limit counts retries after the first call. Timestamps are nondecreasing milliseconds. Only a reply for the current in-flight attempt is accepted.

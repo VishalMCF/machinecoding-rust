@@ -3,6 +3,12 @@ Meijin · Agent harness · 85–120 minutes
 
 Commit transcript entries and document changes together under optimistic revision checks.
 
+## What to know in Rust
+
+- **Ownership of staged operations.** Use `Vec<Op>` and pattern matching to move strings into temporary state when appropriate.
+- **Borrowed views.** Return a slice or `Option<&str>` tied to the committed store instead of copying it.
+- **Fallible batch updates.** Practice `Result` and early returns while keeping fallible validation separate from committed mutations.
+
 ## Contract
 
 - One conversation starts at revision zero with an empty transcript and document map. apply receives the expected revision and ordered operations. A stale revision returns Stale before examining operations.

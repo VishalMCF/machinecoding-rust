@@ -3,6 +3,12 @@ Ryūjin · Agent harness · 120–180 minutes
 
 Build a deterministic test harness that reproduces races between model completions, timeouts and cancellation.
 
+## What to know in Rust
+
+- **Priority queues and tie-breaking.** Practice ordering timestamped records with tuple keys, `Reverse`, or a consistent `Ord` implementation.
+- **Event identity.** Use IDs and attempt counters in event types so late callbacks can be identified unambiguously.
+- **Virtual time in tests.** Use arithmetic and scripted inputs to test simultaneous events without depending on OS scheduling.
+
 ## Contract
 
 - Each input job is a separate conversation identified by its zero-based position. All jobs arrive at time zero in input order. Each has a list of scripted attempt durations and success flags, a positive timeout per attempt and an optional absolute cancel time. Lists are nonempty, durations are positive, and all times and sums fit u64.

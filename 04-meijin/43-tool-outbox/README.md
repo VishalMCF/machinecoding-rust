@@ -3,6 +3,12 @@ Meijin · Agent harness · 85–120 minutes
 
 Deliver committed tool calls to a worker and recover unacknowledged calls after a restart.
 
+## What to know in Rust
+
+- **Durable and transient state.** Model committed records separately from the ready queue and know which data must be owned by each.
+- **Batch validation.** Use set membership for repeated IDs and move owned payloads only once their batch is accepted.
+- **Queue recovery.** Practice rebuilding a `VecDeque` from ordered records without changing their identities or results.
+
 ## Contract
 
 - commit accepts a nonempty ordered batch of (call ID, payload). Reject the entire batch if any ID repeats within it or has ever committed. On success make all calls ready in commit order.

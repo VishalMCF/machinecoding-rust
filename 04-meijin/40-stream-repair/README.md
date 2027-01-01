@@ -3,6 +3,12 @@ Meijin · Agent harness · 85–120 minutes
 
 Reassemble out-of-order provider fragments and detect inconsistent retransmissions.
 
+## What to know in Rust
+
+- **Sparse storage.** Understand why a map keyed by index can represent large gaps efficiently.
+- **Equality and ownership.** Compare both fields of a fragment and distinguish stored evidence from newly emitted owned text.
+- **Incremental processing.** Use a cursor and explicit terminal states to avoid reprocessing an already delivered prefix.
+
 ## Contract
 
 - A stream consists of UTF-8 text fragments numbered from zero. push receives an index, text and a last flag. A final fragment declares the greatest allowed index. Empty text is valid.

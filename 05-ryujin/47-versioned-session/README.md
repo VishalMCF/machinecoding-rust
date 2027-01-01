@@ -3,6 +3,12 @@ Ryūjin · Agent harness · 120–180 minutes
 
 Let concurrent agent tasks edit shared conversation documents with optimistic conflict detection.
 
+## What to know in Rust
+
+- **Snapshots and versions.** Use monotonic revision numbers and practice searching a sorted history with `partition_point`.
+- **Deletion versus missing data.** Represent tombstones explicitly and reason about how removals affect conflict checks.
+- **Per-transaction maps and sets.** Use scoped borrowing to validate touched keys, then move staged writes into storage.
+
 ## Contract
 
 - begin creates a transaction with a globally unique sequential ID starting at 1. It sees the exact committed snapshot at begin plus its own writes. get returns Err(Unknown) for an inactive transaction. Otherwise return the optional owned text. put stages either new text or deletion (None) and returns false only for inactive IDs.

@@ -5,6 +5,12 @@ Coordinate parallel tools and exclusive calls while publishing results in reques
 
 Implement the API in [src/lib.rs](src/lib.rs) with stable Rust 1.85+ and the standard library. Keep state local to each instance or call. Run `cargo test --offline` here. The starter compiles and the unfinished operations panic.
 
+## What to know in Rust
+
+- **Indexed state.** Use enums with owned payloads to distinguish a skipped call from a completed call with empty output.
+- **Moving out of indexed storage.** Practice `Option::take` and use short-lived borrows when advancing multiple cursors.
+- **Vector capacity and work bounds.** Know the cost of scanning a range, removing its first element, or indexing directly.
+
 ## Contract
 
 - Input is a fixed list of modes. Call IDs are zero-based positions. Width is positive. new returns the controller and the initial actions. Immediately fill free slots in order. A Serial call waits for all earlier calls to finish, then runs alone. Never bypass it.

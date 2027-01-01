@@ -3,6 +3,12 @@ Ryūjin · Agent harness · 120–180 minutes
 
 Recover a model turn from its durable event history without trusting volatile progress.
 
+## What to know in Rust
+
+- **Borrowed event matching.** Match on `&Event` and borrow text while validating the sequence.
+- **Explicit state and errors.** Use enums for active, failed, and committed states and `Result` to report an indexed error.
+- **Buffer ownership.** Know when to clear a draft, move it into a result, or append borrowed text to it.
+
 ## Contract
 
 - A nonempty history must start with Begin(attempt 1). Attempts are sequential and the positive limit counts all attempts. An active attempt accepts zero or more Delta strings and ends with either Commit or Fail. Commit publishes exactly its own concatenated text. Fail discards that text and permits a fresh Begin if budget remains.

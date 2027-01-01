@@ -3,6 +3,12 @@ Chibi · Agent harness · 20–35 minutes
 
 Decide how a conversation should handle a new user message.
 
+## What to know in Rust
+
+- **Borrowed text.** Use `&str`, `trim`, and `is_empty` to validate input without copying.
+- **Control flow.** Practice early returns and exhaustive matches over policy variants.
+- **Table-driven tests.** Use a list of inputs and expected enum values to check decision precedence.
+
 ## Contract
 
 - Reject whitespace-only input as Empty before considering policy. For nonempty input keep the message outside the decision.

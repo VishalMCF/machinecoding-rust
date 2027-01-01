@@ -3,6 +3,12 @@ Chibi · Agent harness · 20–35 minutes
 
 Build the tool list advertised to one model turn.
 
+## What to know in Rust
+
+- **Borrowed collections.** Iterate over slices of string pairs and compare borrowed names.
+- **Owned names.** Practice building a qualified `String` with `format!` and collecting results in a `Vec`.
+- **Set membership.** Use `HashSet` for membership or deduplication and understand that its iteration order is unspecified.
+
 ## Contract
 
 - Each declaration is a namespace and local name. Both are nonempty ASCII identifiers without dots. Render names as namespace.name.

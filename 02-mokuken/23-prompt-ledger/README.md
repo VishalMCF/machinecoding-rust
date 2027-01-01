@@ -3,6 +3,12 @@ Mokuken · Agent harness · 35–55 minutes
 
 Replay changes to named system prompt sections across turns.
 
+## What to know in Rust
+
+- **Ordered collections.** Compare a vector of pairs with maps that iterate in arbitrary or sorted order.
+- **Borrowed update data.** Practice reading `Option<&str>` and allocating owned strings only for stored data.
+- **Mutation and removal.** Know how replacement, removal, and reinsertion affect positions in a collection.
+
 ## Contract
 
 - Each update pairs a key with optional text. Insert a new key at the end, replace an existing key in place and delete it on None. Deleting an unknown key is harmless.

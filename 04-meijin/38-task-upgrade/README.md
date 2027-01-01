@@ -3,6 +3,12 @@ Meijin · Agent harness · 85–120 minutes
 
 Upgrade persisted agent tasks when a registry changes versions.
 
+## What to know in Rust
+
+- **Composite-key lookup.** Index migration steps by kind and source version while understanding which references may safely borrow from the registry.
+- **Optional function results.** Read `fn(&str) -> Option<String>` and move each successful transformation into the next step.
+- **Version boundaries.** Know when a `u32` increment is safe and how matching can distinguish a missing step from an unsupported version.
+
 ## Contract
 
 - The registry is a slice of unique task kinds and current u32 versions. Each task carries a kind, version and payload. Process tasks independently in input order. Unknown kinds yield Missing and newer stored versions yield TooNew.

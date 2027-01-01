@@ -3,6 +3,12 @@ Kenshi · Agent harness · 55–85 minutes
 
 Reserve a shared conversation budget before dispatching parallel model calls.
 
+## What to know in Rust
+
+- **Accounting with unsigned types.** Check bounds before subtraction and review checked addition near `u64::MAX`.
+- **Map state transitions.** Practice reading a record, validating an update, and removing or replacing it only after validation.
+- **Invariant tests.** Verify the available amount after sequences of failed, successful, and repeated operations.
+
 ## Contract
 
 - Start with a fixed u64 budget. available excludes settled charges and active reservations. reserve accepts a fresh request ID and maximum charge only if it fits. Zero is valid.

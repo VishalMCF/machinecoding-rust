@@ -5,6 +5,12 @@ Apply a batch of replacements against one immutable file snapshot.
 
 Implement the API in [src/lib.rs](src/lib.rs) with stable Rust 1.85+ and the standard library. Keep state local to each instance or call. Run `cargo test --offline` here. The starter compiles and the unfinished operations panic.
 
+## What to know in Rust
+
+- **UTF-8 ranges.** Practice finding byte offsets at character boundaries and representing spans with `Range<usize>`.
+- **Matching and overlap.** Know that `match_indices` yields disjoint matches, and understand why checking overlapping occurrences needs care.
+- **Fallible processing.** Use a custom error enum and `Result` to report validation errors before producing an owned string.
+
 ## Contract
 
 - Each pair is (needle, replacement). Validate in request order. Return Empty, Missing or Repeated with the zero-based index of the first invalid needle. Count overlapping matches too.

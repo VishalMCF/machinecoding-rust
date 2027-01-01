@@ -3,6 +3,12 @@ Kenshi · Agent harness · 55–85 minutes
 
 Share a worker pool across active conversations without running two jobs from one conversation at once.
 
+## What to know in Rust
+
+- **Queue composition.** Combine `VecDeque` for FIFO order with maps for finding conversation and job state.
+- **Borrow scopes.** Practice extracting a job from one collection before updating readiness in another.
+- **Amortized analysis.** Identify when stale or duplicate queue entries would force repeated work.
+
 ## Contract
 
 - submit appends a globally unique job ID to a conversation FIFO. An idle conversation with pending work appears once in a ready queue, joining at the back when first eligible.

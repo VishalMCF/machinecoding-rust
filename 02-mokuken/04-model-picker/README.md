@@ -5,6 +5,12 @@ Resolve a shorthand model request against an ordered provider catalog.
 
 Implement the API in [src/lib.rs](src/lib.rs) with stable Rust 1.85+ and the standard library. Keep state local to each instance or call. Run `cargo test --offline` here. The starter compiles and the unfinished operations panic.
 
+## What to know in Rust
+
+- **String matching.** Practice `split_once`, equality, and `starts_with` on borrowed strings.
+- **Indexed filtering.** Use `enumerate` with iterator filters so surviving candidates keep their original indices.
+- **Enums and optional values.** Distinguish a missing preference, a single result, and ambiguity in the return value.
+
 ## Contract
 
 - Catalog entries are unique provider/id pairs of nonempty lowercase ASCII names without slashes. Ignore disabled providers. Queries are case sensitive.

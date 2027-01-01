@@ -5,6 +5,12 @@ Route a published event to matching listener IDs in registration order.
 
 Implement the API in [src/lib.rs](src/lib.rs) with stable Rust 1.85+ and the standard library. Keep state local to each instance or call. Run `cargo test --offline` here. The starter compiles and the unfinished operations panic.
 
+## What to know in Rust
+
+- **Ordered iteration.** Know which collections preserve insertion order and what happens to indices after a removal.
+- **Borrowing during mutation.** Practice collecting output while iterating and using `Vec::retain` for a separate removal step.
+- **Registration state.** Use structs and boolean return values to distinguish successful changes from ignored requests.
+
 ## Contract
 
 - Start with no listeners. Each listener has a unique active u64 ID, channel and once flag. Reject duplicate IDs with false and preserve the original. Return true for successful registration.

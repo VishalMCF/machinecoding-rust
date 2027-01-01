@@ -5,6 +5,12 @@ Schedule concurrent writes without letting a later request overtake a conflictin
 
 Implement the API in [src/lib.rs](src/lib.rs) with stable Rust 1.85+ and the standard library. Keep state local to each instance or call. Run `cargo test --offline` here. The starter compiles and the unfinished operations panic.
 
+## What to know in Rust
+
+- **Maps, sets, and queues.** Compare `HashMap` for lookup, `HashSet` for deduplication, and ordered collections for deterministic output.
+- **Borrowing in stateful updates.** Practice ending a mutable map borrow before updating another record, and avoid references that outlive the operation.
+- **Complexity.** Know which collection operations require shifting elements or scanning a queue.
+
 ## Contract
 
 - This is a deterministic admission controller. Paths are already canonical, case sensitive keys. Each submission has a globally fresh ID and at least one path. Deduplicate paths within a request.

@@ -3,6 +3,12 @@ Kenshi · Agent harness · 55–85 minutes
 
 Serve reconnecting observers from a bounded history of committed conversation changes.
 
+## What to know in Rust
+
+- **Bounded queues.** Practice pushing, evicting, and indexing retained items in a `VecDeque`.
+- **Revision arithmetic.** Handle empty history and boundaries before subtracting unsigned revisions or converting them to indices.
+- **Readable return types.** Use enum variants to separate incremental changes from a snapshot request.
+
 ## Contract
 
 - new sets a positive retention limit in commits. commit takes a nonempty list of strings and assigns one consecutive revision starting at 1. Keep only the newest limit commits. At most one million commits occur.

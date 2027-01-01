@@ -3,6 +3,12 @@ Chibi · Agent harness · 20–35 minutes
 
 Resolve generation settings for a single conversation.
 
+## What to know in Rust
+
+- **Optional fields.** Distinguish `None` from explicit values such as `Some(false)`.
+- **Access through borrowing.** Use `Option::as_deref` when you need an `Option<&str>` from an `Option<String>`.
+- **Owned result construction.** Practice replacing individual tuple or struct fields while keeping valid earlier values.
+
 ## Contract
 
 - Each layer contains optional model name, token limit and streaming flag. Read layers from lowest to highest priority. Start with model local, limit 1024 and streaming enabled.
