@@ -3,7 +3,19 @@
 version = 4
 
 [[package]]
+name = "abort-tree"
+version = "0.1.0"
+
+[[package]]
+name = "agent-options"
+version = "0.1.0"
+
+[[package]]
 name = "agent-stream"
+version = "0.1.0"
+
+[[package]]
+name = "approval-desk"
 version = "0.1.0"
 
 [[package]]
@@ -11,7 +23,43 @@ name = "atomic-edit"
 version = "0.1.0"
 
 [[package]]
+name = "call-match"
+version = "0.1.0"
+
+[[package]]
+name = "checkpoint-replay"
+version = "0.1.0"
+
+[[package]]
+name = "child-join"
+version = "0.1.0"
+
+[[package]]
+name = "commit-batch"
+version = "0.1.0"
+
+[[package]]
+name = "compaction-race"
+version = "0.1.0"
+
+[[package]]
 name = "context-cut"
+version = "0.1.0"
+
+[[package]]
+name = "context-fork"
+version = "0.1.0"
+
+[[package]]
+name = "delta-buffer"
+version = "0.1.0"
+
+[[package]]
+name = "dependency-runner"
+version = "0.1.0"
+
+[[package]]
+name = "durable-harness"
 version = "0.1.0"
 
 [[package]]
@@ -19,7 +67,31 @@ name = "event-hub"
 version = "0.1.0"
 
 [[package]]
+name = "fair-runs"
+version = "0.1.0"
+
+[[package]]
+name = "harness-simulator"
+version = "0.1.0"
+
+[[package]]
+name = "history-page"
+version = "0.1.0"
+
+[[package]]
+name = "hook-chain"
+version = "0.1.0"
+
+[[package]]
+name = "input-gate"
+version = "0.1.0"
+
+[[package]]
 name = "kill-ring"
+version = "0.1.0"
+
+[[package]]
+name = "live-transcript"
 version = "0.1.0"
 
 [[package]]
@@ -39,11 +111,31 @@ name = "paste-decoder"
 version = "0.1.0"
 
 [[package]]
+name = "prompt-ledger"
+version = "0.1.0"
+
+[[package]]
 name = "prompt-slots"
 version = "0.1.0"
 
 [[package]]
+name = "provider-pool"
+version = "0.1.0"
+
+[[package]]
+name = "reset-window"
+version = "0.1.0"
+
+[[package]]
 name = "retry-clock"
+version = "0.1.0"
+
+[[package]]
+name = "run-summary"
+version = "0.1.0"
+
+[[package]]
+name = "scripted-loop"
 version = "0.1.0"
 
 [[package]]
@@ -55,9 +147,57 @@ name = "session-tree"
 version = "0.1.0"
 
 [[package]]
+name = "spend-guard"
+version = "0.1.0"
+
+[[package]]
+name = "stream-repair"
+version = "0.1.0"
+
+[[package]]
+name = "submission-book"
+version = "0.1.0"
+
+[[package]]
+name = "task-leases"
+version = "0.1.0"
+
+[[package]]
+name = "task-upgrade"
+version = "0.1.0"
+
+[[package]]
 name = "tool-batch"
 version = "0.1.0"
 
 [[package]]
+name = "tool-menu"
+version = "0.1.0"
+
+[[package]]
+name = "tool-outbox"
+version = "0.1.0"
+
+[[package]]
+name = "tool-registry"
+version = "0.1.0"
+
+[[package]]
 name = "turn-inbox"
+version = "0.1.0"
+
+[[package]]
+name = "turn-stop"
+version = "0.1.0"
+
+[[package]]
+name = "usage-meter"
+version = "0.1.0"
+
+[[package]]
+name = "versioned-session"
+version = "0.1.0"
+
+[[package]]
+name = "watch-feed"
 version = "0.1.0"
